@@ -1,0 +1,16 @@
+name: Build Release Zip
+on:
+  push:
+    tags:
+      - "v*"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip files
+        run: zip -r py-scraper-kit.zip . -x "*.git*" "*.github/*" "output_*"
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: py-scraper-kit.zip
